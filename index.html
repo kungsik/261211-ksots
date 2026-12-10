@@ -820,6 +820,13 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 #principles::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.72) 50%,rgba(10,10,10,.25) 100%)}
 #principles>.eyebrow,#principles>h2,#principles>.stack{position:relative;z-index:1}
 #principles>.sec-scr{z-index:2}
+/* --- 추가 배경 영상 (2026-12-11) --- */
+#stage>section:not(.nx).vlite{isolation:isolate}
+#stage>section:not(.nx).vlite>video.vbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:grayscale(1);opacity:.18}
+#stage>section:not(.nx).vlite::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(228,222,214,.58),rgba(228,222,214,.76))}
+#closing-word{isolation:isolate}
+#closing-word>video.vbg{position:absolute;left:0;top:-9%;width:109%;height:109%;object-fit:cover;z-index:-1;filter:grayscale(1);opacity:.5}
+#closing-word::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.48),rgba(10,10,10,.72))}
 
 /* slide: 3D Carmel scene */
 #stage>section.c3d{background:#0d0c12;padding-top:56px}
@@ -842,7 +849,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 <body>
 <div id="stage">
 <section id="cover" class="nx nxdark covervid">
-<video class="bgvid" id="coverVid" src="cover.mp4" poster="cover-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+<video class="bgvid" id="coverVid" src="media/cover.mp4" poster="media/cover-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
 <div class="bgshade" aria-hidden="true"></div>
 <p class="nx-corner tl fade">한국구약학회 발표</p>
 <p class="nx-corner tr fade">2026</p>
@@ -862,7 +869,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 <p class="nx-lead rise">프롬프트 한 줄이면 꽤 그럴듯한 설교문이 나온다.<br>그런데 왜 우리는 여전히 <b>‘찜찜할까’</b>?</p>
 </div>
 <div class="op-panel">
-<img class="ph" src="ph-laptop.jpg" alt="">
+<img class="ph" src="media/ph-laptop.jpg" alt="">
 <p class="scr" aria-hidden="true">Question</p>
 <div class="op-cards">
 <div class="wcard rise d1"><p class="wt">소유권의 문제</p><p class="wb">프롬프트 자체는 창작물일 수 있지만, 프롬프트만 입력해 생성한 결과물은 온전한 인간의 저작물로 인정받지 못한다.</p></div>
@@ -874,7 +881,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 </section>
 
 <section id="purpose" class="nx">
-<img class="ph pu-ph" src="ph-codex.jpg" alt="">
+<img class="ph pu-ph" src="media/ph-codex.jpg" alt="">
 <div class="pu-right">
 <p class="scr" aria-hidden="true">Overview</p>
 <p class="nx-label">발표의 목적과 순서</p>
@@ -901,7 +908,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 </div>
 <p class="nx-note rise d3">한계 — 담을 분량의 제약, 차례로만 펼치는 열람, 본문을 통일할 장치의 부재</p>
 </div>
-<div class="sc-right"><video class="ph bgloop" src="scroll3.mp4" poster="scroll3-poster.jpg" muted playsinline loop preload="auto" aria-hidden="true"></video><span class="genlbl">AI 생성 영상 · 재구성</span><p class="scr" aria-hidden="true">Scroll</p></div>
+<div class="sc-right"><video class="ph bgloop" src="media/scroll3.mp4" poster="media/scroll3-poster.jpg" muted playsinline loop preload="auto" aria-hidden="true"></video><span class="genlbl">AI 생성 영상 · 재구성</span><p class="scr" aria-hidden="true">Scroll</p></div>
 <p class="nx-src">Barkay et al., BASOR 334 (2004) · Haran, JJS 33 (1982); HUCA 54 (1983) · Tov, Scribal Practices (2004); Textual Criticism³ (2012)</p>
 <aside>[3:00–4:30] 성경 전승의 첫 기술은 ‘기록’. 케테프 힌놈 아뮬렛(연대 논쟁: 7세기 말–6세기 초 vs. Na’aman의 포로기 이후 견해). 렘 36장에서 두루마리·먹·단·서기관의 칼. 쿰란에서는 원-마소라, 사마리아 오경 계열, 칠십인역 대본 계열, 비분류 본문이 공존 — 기록이 곧 표준화는 아니었다. 다음 장에서 직접 펼쳐 본다.</aside>
 </section>
@@ -926,7 +933,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 <aside>[두루마리·코덱스 합계 약 1분] ‘발표용 과제’로 이사야 6:3을 불러와 두루마리를 몇 단 펼친다. 이어서 동일한 과제로 코덱스의 책배에서 원하는 면 가까이 곧바로 이동한다. 본문은 WLC(레닌그라드 사본)의 자음으로 재구성했다. 철자·이문·단 경계는 실제 1QIsaᵃ와 다르다.</aside>
 </section>
 <section id="codex" class="alt cited phl">
-<video class="ph bgplay" src="codex.mp4" poster="codex-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video><span class="genlbl gl-l">AI 생성 영상 · 재구성</span><p class="scr" aria-hidden="true">Codex</p>
+<video class="ph bgplay" src="media/codex.mp4" poster="media/codex-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video><span class="genlbl gl-l">AI 생성 영상 · 재구성</span><p class="scr" aria-hidden="true">Codex</p>
 <p class="eyebrow">2. 성경과 기술 · ② 코덱스</p>
 <h2>표준화: 정경을 눈에 보이는 형태로</h2>
 <div class="cols">
@@ -965,7 +972,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 </div>
 <aside>[두루마리·코덱스 합계 약 1분] 앞 슬라이드와 같은 과제. 책배를 눌러 대략의 위치를 바로 펼치는 ‘임의 접근’을 보여 준다. 시간이 있으면 ‘장 번호 보이기’를 켠다. 장 구분은 후대에 도입됐으며, 시연에는 마소라 난외주를 생략했다.</aside>
 </section>
-<section id="masorah" class="cited">
+<section id="masorah" class="cited vlite"><video class="vbg bgplay" src="media/masorah.mp4" poster="media/masorah-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
 <p class="eyebrow">2. 성경과 기술 · ② 마소라 <span class="heb">מָסוֹרָה</span></p>
 <div class="askrow"><button class="jump" data-go="layers">▶ 왕상 18:21에서 직접 보기</button></div>
 <h2>본문 곁에 붙인 메타데이터</h2>
@@ -983,7 +990,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 </section>
 
 <section id="print" class="alt cited phl">
-<video class="ph bgplay" src="print2.mp4" poster="print2-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video><span class="genlbl gl-l">AI 생성 영상 · 재구성</span><p class="scr" aria-hidden="true">Print</p>
+<video class="ph bgplay" src="media/print2.mp4" poster="media/print2-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video><span class="genlbl gl-l">AI 생성 영상 · 재구성</span><p class="scr" aria-hidden="true">Print</p>
 <p class="eyebrow">2. 성경과 기술 · ③ 인쇄술</p>
 <h2>대량 보급: 성경이 평신도의 손으로</h2>
 <div class="cols" style="margin-bottom:36px;">
@@ -1023,7 +1030,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 <aside>[시연 선택] 시간이 허락하면 1QIsaᵃ 디지털 사본이나 레닌그라드 코덱스를 열어 앞의 재구성과 실물을 비교. 시간이 부족하면 넘어간다.</aside>
 </section>
 <section id="digital" class="cited phl">
-<img class="ph" src="ph-laptop.jpg" alt=""><p class="scr" aria-hidden="true">Digital</p>
+<video class="ph bgplay" src="media/digital.mp4" poster="media/digital-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video><span class="genlbl gl-l">AI 생성 영상 · 재구성</span><p class="scr" aria-hidden="true">Digital</p>
 <p class="eyebrow">2. 성경과 기술 · ④ 디지털 매체</p>
 <h2>접근의 확장: 본문의 데이터화</h2>
 <div class="cols">
@@ -1065,7 +1072,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 </div>
 <aside>[시연 3–4분] 겹 버튼을 차례로: ① 자음(두루마리) ② 모음(마소라) ③ 악센트 — 아트나흐에서 두 반절, 실룩에서 끝 ④ BHS 소마소라 — 난외 주기를 눌러 WLC 계수와 대조(ו̇ בסיפ̇ = וַיִּגַּשׁ 6회, ב̇ בסיפ̇ = אֶל־כָּל־הָעָם 2회, ל̇¹¹ = אִם־יְהוָה הָאֱלֹהִים 유일) ⑤ 형태소·자음 어근 ⑥ 어근 연결 — פֹּסְחִים(18:21)과 וַיְפַסְּחוּ(18:26). 둘 다 이 모음 형태로는 유일(ל׳)하지만 어근이 같다고 뜻이 같지는 않다(어근 오류). 단어를 눌러 ‘AI 시연으로 보내기’를 하면 4장의 AI 화면으로 이동.</aside>
 </section>
-<section id="ai-stats" class="alt cited">
+<section id="ai-stats" class="alt cited vlite"><video class="vbg bgplay" src="media/ai.mp4" poster="media/ai-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
 <p class="eyebrow">2. 성경과 기술 · ⑤ 인공지능</p>
 <h2>전문 지식의 보편화는 이미 설교 현장의 현실이다</h2>
 <div class="cols" style="margin-bottom:40px;">
@@ -1108,7 +1115,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 </section>
 
 <section id="mediator" class="ochre phb" style="justify-content:center;">
-<video class="ph bgplay" src="mediator.mp4" poster="mediator-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+<video class="ph bgplay" src="media/mediator.mp4" poster="media/mediator-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
 <p class="eyebrow fade">역사의 흐름을 거스르는 것</p>
 <p class="statement rise" style="width:1500px;">종교개혁은 사제의 중개 없이 성경을 읽게 했다.<br>오늘 우리는 <span style="color:#D9D3CA;">인공지능의 중개</span>를 통해 성경을 읽고 있지는 않은가?</p>
 <aside>[12:45–13:15] 인쇄술은 독자와 성경의 간극을 좁혔지만, AI는 독자와 본문 사이에 새로운 중개자(에이전트)를 세운다. 잠시 멈추어 청중에게 질문으로 던질 것.</aside>
@@ -1194,7 +1201,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 <aside>[16:00–17:15] 클릭 5번. ① 본문(악보) 앞에 선 설교자 ② AI라는 여섯 악기 ③ 지휘봉: 조율이 시작되고 악기가 차례로 울린다 ④ 범용 모델에서 불협화음 — 악보와 대조해 판별 ⑤ 질문의 전환: how to use에서 who to become으로. ‘AI 컨덕터’는 김학철 교수가 생성형 AI 시대 교양교육의 인간상으로 제안한 개념.</aside>
 </section>
 
-<section id="hierarchy" class="alt cited vdark"><video class="vbg bgplay" src="conductor.mp4" poster="conductor-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+<section id="hierarchy" class="alt cited vdark"><video class="vbg bgplay" src="media/conductor.mp4" poster="media/conductor-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
 <p class="eyebrow">3. 설교자의 자리 · 해석적 판단의 권위</p>
 <h2>설교자는 작곡가가 아니라 지휘자</h2>
 <div class="cols" style="gap:64px;align-items:center;">
@@ -1215,7 +1222,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 <aside>[17:15–18:30] 클릭 5번: 말씀 → 설교자 → AI가 차례로 내려오고, 형상·모양의 구분, 마지막 문장. 해석적 판단의 권위는 어디서 오는가? 필자의 2023년 논문: 형상과 모양의 구분에 근거한 두 겹의 종속 관계. 설교의 자리로 옮기면 한 층이 더해진다 — 본문. 동일한 악보가 지휘자마다 다르게 연주되듯 해석의 다양성은 있으나, 설교자는 AI 위에 서지만 본문 안에 종속된다.</aside>
 </section>
 
-<section id="automaton" class="cited">
+<section id="automaton" class="cited vlite"><video class="vbg bgplay" src="media/automaton.mp4" poster="media/automaton-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
 <p class="eyebrow">3. 설교자의 자리 · 저항의 설계</p>
 <h2>AI는 저항하지 않는다 — 저항은 설계되어야 한다</h2>
 <div style="display:flex;gap:48px;">
@@ -1288,7 +1295,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 <aside>[22:15–23:30] 3장 결론. 성찰적 결합과 무반성적 결합의 구분을 절차로 옮긴 것. 개인 원칙을 넘어 공동체적 절차로: 수업 모델의 위키 수정 이력처럼, 설교 연구 모임에서 AI 활용 기록과 원고 수정 과정을 공유 — 보이지 않는 과정의 가시화. 도구가 풍부해졌다는 것이 원어와 주석 방법론을 배우지 않아도 된다는 뜻은 아니다.</aside>
 </section>
 
-<section id="principles" class="dark"><video class="vbg bgplay" src="conductor.mp4" poster="conductor-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+<section id="principles" class="dark"><video class="vbg bgplay" src="media/conductor.mp4" poster="media/conductor-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
 <p class="sec-scr" aria-hidden="true">Method</p>
 <p class="eyebrow">4. 방법론 · 3장의 다섯 원칙</p>
 <h2>설교자-컨덕터의 원칙</h2>
@@ -1672,7 +1679,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 <aside>[37:45–38:15] 4장 정리 도식. 절차의 처음(①)과 중간(⑦), 마지막(⑩⑫)에는 AI가 없다. 그 사이에서 AI는 정보를 찾고 대안을 내놓고 반론을 던지며, 쓰이는 곳마다 검증과 선택을 거친다. 모든 대화는 설교자가 스스로 작성하고 검토한 스킬 파일 위에서 이루어진다.</aside>
 </section>
 
-<section id="closing-word" class="dark">
+<section id="closing-word" class="dark"><video class="vbg bgplay" src="media/closing-word.mp4" poster="media/closing-word-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
 <p class="sec-scr" aria-hidden="true">Epilogue</p>
 <p class="eyebrow">5. 맺으며</p>
 <h2>말씀의 궁극적 통로는 사람이다</h2>
@@ -1687,7 +1694,7 @@ section .card.ink { background: #1C2230; border-top-color: #E0A458; }
 </section>
 
 <section id="closing" class="ochre phb" style="justify-content:space-between;">
-<img class="ph" src="ph-scroll.jpg" alt="">
+<video class="ph bgplay" src="media/closing.mp4" poster="media/closing-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
 <div>
 <p class="eyebrow fade">설교자가 기억할 세 가지</p>
 <div class="cols" style="gap:48px;margin-top:24px;">
