@@ -23,6 +23,10 @@ html,body{margin:0;height:100%;background:#101113;overflow:hidden;color-scheme:l
 #bar button:hover{background:rgba(255,255,255,.12)}
 #bar button:focus-visible{outline:2px solid #E0A458}
 #bar .cnt{min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+#bar .cnt input{width:2.4em;background:transparent;border:0;border-bottom:1px solid rgba(237,231,218,.4);color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0;margin:0;-moz-appearance:textfield}
+#bar .cnt input::-webkit-outer-spin-button,#bar .cnt input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#bar .cnt input:hover{border-bottom-color:#E0A458}
+#bar .cnt input:focus-visible{outline:2px solid #E0A458;border-bottom-color:transparent}
 #bar .sec{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#B8B2A6;padding:0 8px}
 #prog{position:fixed;left:0;bottom:0;height:4px;background:#9A4A1C;z-index:21;transition:width .3s}
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(16,18,22,.95);color:#EDE7DA;font:400 18px/1.65 'Noto Sans KR',sans-serif;padding:18px 28px 70px;z-index:19;display:none}
@@ -1766,8 +1770,12 @@ addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.met
  else if(k==='Escape'){document.getElementById('toc').classList.remove('open');if(document.activeElement)document.activeElement.blur()}});
 /* bar, notes, toc */
 const bar=document.getElementById('bar'),notes=document.getElementById('notes'),toc=document.getElementById('toc'),prog=document.getElementById('prog');
-bar.innerHTML='<button id="bToc" title="목차 (T)">목차</button><button id="bPrev" title="이전 (←)" aria-label="이전">◀</button><span class="cnt" id="bCnt"></span><button id="bNext" title="다음 (→)" aria-label="다음">▶</button><span class="sec" id="bSec"></span><button id="bNotes" title="발표자 노트 (N)">노트</button><button id="bFs" title="전체 화면 (F)">전체 화면</button>';
+bar.innerHTML='<button id="bToc" title="목차 (T)">목차</button><button id="bPrev" title="이전 (←)" aria-label="이전">◀</button><span class="cnt"><input id="bPg" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="페이지 번호로 이동" autocomplete="off"> / <span id="bTot"></span><span id="bStep"></span></span><button id="bNext" title="다음 (→)" aria-label="다음">▶</button><span class="sec" id="bSec"></span><button id="bNotes" title="발표자 노트 (N)">노트</button><button id="bFs" title="전체 화면 (F)">전체 화면</button>';
 document.getElementById('bPrev').onclick=prev;document.getElementById('bNext').onclick=next;
+const bPg=document.getElementById('bPg');
+bPg.addEventListener('focus',()=>bPg.select());
+bPg.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();bPg.blur()}else if(e.key==='Escape'){bPg.value=cur+1;bPg.blur()}});
+bPg.addEventListener('blur',()=>{const n=parseInt(bPg.value,10);if(n>=1&&n<=S.length&&n-1!==cur)go(n-1);else bPg.value=cur+1});
 document.getElementById('bNotes').onclick=()=>toggleNotes();document.getElementById('bToc').onclick=()=>toggleToc();document.getElementById('bFs').onclick=()=>fs();
 function toggleNotes(){notes.classList.toggle('open');ui()}
 function toggleToc(){toc.classList.toggle('open')}
@@ -1775,7 +1783,7 @@ async function fs(){try{if(document.fullscreenElement)await document.exitFullscr
 let html='';S.forEach((s,i)=>{if(SEC[s.id])html+=`<h3>${SEC[s.id]}</h3>`;html+=`<button data-i="${i}"><i>${i+1}</i><span>${titleOf(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>${s.classList.contains('dm')?'<span class="dmk">시연</span>':''}</button>`});
 toc.innerHTML='<p style="margin:4px 6px 0;color:#8D877C;font-size:14px">← → 이동 · N 노트 · T 목차 · F 전체 화면</p>'+html;
 toc.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){go(+b.dataset.i);toc.classList.remove('open')}});
-function ui(){const s=S[cur],m=maxStep(s);document.getElementById('bCnt').textContent=`${cur+1} / ${S.length}${m?` · ${step}/${m}`:''}`;document.getElementById('bSec').textContent=secOf(cur);
+function ui(){const s=S[cur],m=maxStep(s);const pg=document.getElementById('bPg');if(pg&&document.activeElement!==pg)pg.value=cur+1;document.getElementById('bTot').textContent=S.length;document.getElementById('bStep').textContent=m?` · ${step}/${m}`:'';document.getElementById('bSec').textContent=secOf(cur);
  prog.style.width=((cur+1)/S.length*100)+'%';
  toc.querySelectorAll('button[data-i]').forEach(b=>b.classList.toggle('cur',+b.dataset.i===cur));
  if(notes.classList.contains('open')){const a=s.querySelector('aside');notes.innerHTML=`<b>${cur+1}. ${titleOf(s).replace(/[&<>]/g,'')}</b>${m?` — 클릭 단계 ${step}/${m}`:''}<br>${a?a.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])):'(노트 없음)'}`}}
