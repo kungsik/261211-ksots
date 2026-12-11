@@ -2333,7 +2333,7 @@ $('loadExample').addEventListener('click',()=>{
 });
 let API_MODEL=(()=>{try{return localStorage.getItem('demo.model')}catch(_){return null}})()||'claude-sonnet-5-5';
 function makeSample(key){return async function(prompt,opt={}){
- const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opt.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:API_MODEL,max_tokens:8192,stream:true,messages:[{role:'user',content:prompt}]})});
+ const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opt.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:API_MODEL,max_tokens:16000,stream:true,messages:[{role:'user',content:prompt}]})});
  if(!r.ok){let m='';try{m=(await r.json()).error.message}catch(_){}const e=new Error(r.status===401?'API 키가 올바르지 않습니다.':(m||('HTTP '+r.status)));if(r.status===429)e.code='rate_limited';throw e}
  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',text='';
  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
